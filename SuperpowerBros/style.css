@@ -1,0 +1,469 @@
+/* style.css */
+:root {
+    --bg-color: #fff1e0;
+    /* Super warm retro cream */
+    --card-bg: #ffe4c4;
+    /* Bisque */
+    --text-color: #2c2c2c;
+    --accent-color: #ff3e3e;
+    /* Mario Red */
+    --secondary-accent: #00cec9;
+    /* Retro Cyan */
+    --focus-glow: 0 0 0 4px #ffbe76, 4px 4px 0px #d35400;
+    /* Hard chunky glow */
+    --font-stack: "VT323", monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: var(--font-stack);
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    color: var(--text-color);
+    font-size: 1.4rem;
+}
+
+/* --- BACKGROUND ANIMATION --- */
+.background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.background svg {
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+}
+
+.sunburst-group {
+    animation: spin 60s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* --- RETRO OVERLAYS --- */
+/* Scanlines */
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: repeating-linear-gradient(to bottom,
+            transparent 0px,
+            transparent 2px,
+            rgba(0, 0, 0, 0.05) 2px,
+            rgba(0, 0, 0, 0.05) 4px);
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* Noise */
+.noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    opacity: 0.05;
+    z-index: 998;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    animation: noiseShift 0.5s steps(3) infinite;
+}
+
+@keyframes noiseShift {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    10% {
+        transform: translate(-5%, -5%);
+    }
+
+    20% {
+        transform: translate(5%, 5%);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+/* Vignette */
+.vignette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-shadow: inset 0 0 150px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    z-index: 997;
+}
+
+/* --- UI LAYER --- */
+.ui-layer {
+    position: relative;
+    z-index: 10;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- LOGO --- */
+.main-header {
+    text-align: center;
+    padding-top: 20px;
+    padding-bottom: 10px;
+    position: relative;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    font-size: 6rem;
+    color: #ff3e3e;
+    text-shadow:
+        4px 4px 0px #000,
+        8px 8px 0px rgba(0, 0, 0, 0.2);
+    letter-spacing: -2px;
+    z-index: 2;
+    animation: bounce 2s ease-in-out infinite;
+    transform: skew(-5deg);
+}
+
+.logo .sub {
+    color: #00cec9;
+    font-size: 4rem;
+    margin-left: 10px;
+}
+
+.logo-shadow {
+    position: absolute;
+    font-size: 6rem;
+    color: #333;
+    opacity: 0.2;
+    transform: skew(-5deg) translate(20px, 20px);
+    letter-spacing: -2px;
+    z-index: 1;
+    filter: blur(5px);
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: skew(-5deg) translateY(0);
+    }
+
+    50% {
+        transform: skew(-5deg) translateY(-10px);
+    }
+}
+
+/* --- SEARCH --- */
+#search-container {
+    position: fixed;
+    top: 140px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    background: #000;
+    padding: 10px;
+    border: 4px solid #fff;
+    box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.3);
+}
+
+#search-container.hidden {
+    display: none;
+}
+
+#search-input {
+    background: #000;
+    color: #00cec9;
+    border: none;
+    font-family: var(--font-stack);
+    font-size: 2rem;
+    text-transform: uppercase;
+    text-align: center;
+    width: 400px;
+    letter-spacing: 2px;
+    outline: none;
+}
+
+/* --- GRID --- */
+.game-grid {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 60px;
+    display: grid;
+    gap: 40px;
+    grid-template-columns: repeat(1, 1fr);
+    align-content: start;
+    padding-bottom: 100px;
+    /* Space for footer */
+    perspective: 1000px;
+    /* For 3D Tilt */
+}
+
+@media (min-width: 600px) {
+    .game-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1000px) {
+    .game-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1300px) {
+    .game-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* --- GAME TILE --- */
+.game-tile {
+    position: relative;
+    aspect-ratio: 16/10;
+    background-color: var(--card-bg);
+    border-radius: 4px;
+    /* Tiny radius for retro feel */
+    border: 4px solid #333;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: transform 0.1s ease-out, box-shadow 0.2s ease, border-color 0.2s ease;
+    outline: none;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+/* Cover */
+.tile-cover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    filter: sepia(0.2) contrast(1.1);
+    transition: transform 0.2s steps(4);
+}
+
+/* Info Bar */
+.tile-info {
+    position: relative;
+    z-index: 2;
+    background: rgba(0, 0, 0, 0.9);
+    /* Darker for contrast */
+    color: white;
+    padding: 12px 14px;
+    border-top: 4px solid #333;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    /* Stack for space */
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 4px;
+    height: auto;
+    min-height: 85px;
+    /* Ensure space for 2 lines */
+}
+
+.tile-title {
+    font-size: 1.6rem;
+    /* Slightly smaller to fit more */
+    text-transform: uppercase;
+    letter-spacing: 0px;
+    line-height: 1.1;
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.tile-year {
+    font-size: 1.2rem;
+    color: #ffbe76;
+    margin-top: auto;
+    /* Push to bottom */
+    align-self: flex-end;
+}
+
+/* Hover / Focus Effects */
+.game-tile:hover,
+.game-tile.focused {
+    transform: translate(-4px, -4px);
+    box-shadow: 10px 10px 0px rgba(0, 0, 0, 0.3);
+    border-color: #fff;
+    z-index: 50;
+}
+
+.game-tile:hover .tile-info,
+.game-tile.focused .tile-info {
+    background: #ff3e3e;
+    color: #fff;
+}
+
+.game-tile:hover .tile-year,
+.game-tile.focused .tile-year {
+    color: #fff;
+}
+
+.game-tile.focused {
+    box-shadow: var(--focus-glow);
+}
+
+/* Glitch Effect on Hover */
+.game-tile:hover .tile-cover {
+    animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+}
+
+@keyframes glitch {
+    0% {
+        transform: translate(0);
+    }
+
+    20% {
+        transform: translate(-2px, 2px);
+    }
+
+    40% {
+        transform: translate(-2px, -2px);
+    }
+
+    60% {
+        transform: translate(2px, 2px);
+    }
+
+    80% {
+        transform: translate(2px, -2px);
+    }
+
+    100% {
+        transform: translate(0);
+    }
+}
+
+/* --- FOOTER --- */
+.hud {
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #2c2c2c;
+    color: #fff;
+    border-top: 6px solid #ff3e3e;
+    font-family: var(--font-stack);
+}
+
+.badge {
+    background: #000;
+    color: #00cec9;
+    padding: 5px 20px;
+    border: 2px solid #fff;
+    font-size: 2rem;
+    box-shadow: 4px 4px 0px #555;
+}
+
+.controls-hint {
+    display: flex;
+    gap: 40px;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.key-hint::before {
+    content: "● ";
+    color: #ff3e3e;
+    margin-right: 5px;
+}
+
+.blink {
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* --- POLISH & JUICE --- */
+/* Screensaver Mode */
+body.screensaver .ui-layer {
+    filter: brightness(0.5) blur(2px) grayscale(0.8);
+    transition: filter 3s ease;
+}
+
+body.screensaver .logo {
+    animation: bounce 5s ease-in-out infinite, glitch 2s infinite;
+}
+
+/* Launch Animation */
+@keyframes zoomLaunch {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(30);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(50);
+        opacity: 0;
+    }
+}
+
+.launching .game-tile.focused {
+    z-index: 9999;
+    animation: zoomLaunch 1.5s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+
+.launching .ui-layer>*:not(.game-grid) {
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+/* Active State */
+.game-tile:active {
+    transform: scale(0.95) !important;
+}

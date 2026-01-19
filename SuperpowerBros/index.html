@@ -1,0 +1,88 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperPowerBros Launcher</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Retro Sunburst Background -->
+    <div class="background">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+            <defs>
+                <radialGradient id="sun-grad" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+                    <stop offset="0%" style="stop-color:#ffeb3b;stop-opacity:0.2" />
+                    <stop offset="100%" style="stop-color:#ff9800;stop-opacity:0.2" />
+                </radialGradient>
+            </defs>
+            <!-- Rotating Sunburst -->
+            <g class="sunburst-group" transform-origin="100 100">
+                <path d="M100 100 L 100 0 L 120 0 Z" fill="url(#sun-grad)" />
+                <path d="M100 100 L 140 0 L 160 0 Z" fill="url(#sun-grad)" />
+                <path d="M100 100 L 180 0 L 200 0 Z" fill="url(#sun-grad)" />
+                <path d="M100 100 L 200 40 L 200 60 Z" fill="url(#sun-grad)" />
+                <path d="M100 100 L 200 80 L 200 100 Z" fill="url(#sun-grad)" />
+                <path d="M100 100 L 200 120 L 200 140 Z" fill="url(#sun-grad)" />
+                <path d="M100 100 L 200 160 L 200 180 Z" fill="url(#sun-grad)" />
+                <path d="M100 100 L 180 200 L 160 200 Z" fill="url(#sun-grad)" />
+                <path d="M100 100 L 140 200 L 120 200 Z" fill="url(#sun-grad)" />
+                <path d="M100 100 L 100 200 L 80 200 Z" fill="url(#sun-grad)" />
+                <path d="M100 100 L 60 200 L 40 200 Z" fill="url(#sun-grad)" />
+                <path d="M100 100 L 20 200 L 0 200 Z" fill="url(#sun-grad)" />
+                <path d="M100 100 L 0 160 L 0 140 Z" fill="url(#sun-grad)" />
+                <path d="M100 100 L 0 120 L 0 100 Z" fill="url(#sun-grad)" />
+                <path d="M100 100 L 0 80 L 0 60 Z" fill="url(#sun-grad)" />
+                <path d="M100 100 L 0 40 L 0 20 Z" fill="url(#sun-grad)" />
+            </g>
+            <circle cx="100" cy="100" r="100" fill="url(#sun-grad)" opacity="0.3" />
+        </svg>
+    </div>
+
+    <!-- Retro Overlays -->
+    <div class="scanlines"></div>
+    <div class="noise"></div>
+    <div class="vignette"></div>
+
+    <!-- UI Overlay -->
+    <div class="ui-layer">
+
+        <!-- Massive Retro Header -->
+        <header class="main-header">
+            <h1 class="logo">SUPERPOWER<span class="sub">BROS</span></h1>
+            <div class="logo-shadow">SUPERPOWER<span class="sub">BROS</span></div>
+        </header>
+
+        <!-- Search Bar -->
+        <div id="search-container" class="hidden">
+            <input type="text" id="search-input" placeholder="INSERT COIN..." autocomplete="off">
+        </div>
+
+        <!-- Main Grid -->
+        <main id="app" class="game-grid">
+            <!-- Game tiles injected by app.js -->
+        </main>
+
+        <!-- Footer / HUD -->
+        <footer class="hud">
+            <div class="hud-left">
+                <span id="game-count" class="badge">00</span>
+            </div>
+            <div class="hud-right controls-hint">
+                <span class="key-hint blink">MENU</span>
+                <span class="key-hint">SELECT</span>
+                <span class="key-hint">START</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

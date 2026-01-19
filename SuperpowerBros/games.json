@@ -1,0 +1,100 @@
+[
+    {
+        "id": "pico-8",
+        "title": "PICO-8",
+        "year": "2015",
+        "cover": "https://t3.ftcdn.net/jpg/03/52/69/12/360_F_352691238_M1p3e0y4R4y4X4y4X4y4X4y4X4y4X4y4.jpg",
+        "tagline": "Fantasy Console"
+    },
+    {
+        "id": "celeste",
+        "title": "Celeste",
+        "year": "2018",
+        "cover": "",
+        "tagline": "Mountain Climber"
+    },
+    {
+        "id": "hollow-knight",
+        "title": "Hollow Knight",
+        "year": "2017",
+        "cover": "",
+        "tagline": "Bug Kingdom"
+    },
+    {
+        "id": "stardew",
+        "title": "Stardew Valley",
+        "year": "2016",
+        "cover": "",
+        "tagline": "Farming Sim"
+    },
+    {
+        "id": "cuphead",
+        "title": "Cuphead",
+        "year": "2017",
+        "cover": "",
+        "tagline": "Rubber Hose"
+    },
+    {
+        "id": "hades",
+        "title": "Hades",
+        "year": "2020",
+        "cover": "",
+        "tagline": "God-Like Rogue"
+    },
+    {
+        "id": "undertale",
+        "title": "Undertale",
+        "year": "2015",
+        "cover": "",
+        "tagline": "Determination"
+    },
+    {
+        "id": "cyber-dodge",
+        "title": "Cyber Dodge",
+        "year": "2026",
+        "cover": "",
+        "tagline": "Avoid Glitches"
+    },
+    {
+        "id": "neon-clicker",
+        "title": "Neon Clicker",
+        "year": "2026",
+        "cover": "",
+        "tagline": "Click Fast"
+    },
+    {
+        "id": "dead-cells",
+        "title": "Dead Cells",
+        "year": "2018",
+        "cover": "",
+        "tagline": "Roguevania"
+    },
+    {
+        "id": "fez",
+        "title": "Fez",
+        "year": "2012",
+        "cover": "",
+        "tagline": "Dimension Shift"
+    },
+    {
+        "id": "hyper-light",
+        "title": "Hyper Light",
+        "year": "2016",
+        "cover": "",
+        "tagline": "Drifter"
+    },
+    {
+        "id": "spelunky-2",
+        "title": "Spelunky 2",
+        "year": "2020",
+        "cover": "",
+        "tagline": "Cave Explorer"
+    },
+    {
+        "id": "axiom-verge",
+        "title": "Axiom Verge",
+        "year": "2015",
+        "cover": "",
+        "tagline": "Glitch World"
+    }
+]
